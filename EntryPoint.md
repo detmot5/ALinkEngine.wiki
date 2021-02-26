@@ -6,16 +6,23 @@ So it provides an virtual ALinkEntryPoint class
 In our application's main file we need to create a class which inherits from ALinkEntryPoint
 
 ```C++
+#include <AlinkEngine.h>
+
 class FancyLowCodeApp : public ALinkEngine::ALinkEntryPoint {
  public:
-  SandBox() {
-    // application initialization 
-    // propably some Init function will be provided instead of it
+  void Init() override {
+    // called at start
   }
+
+  void ShutDown() override {
+    // called at end
+  }
+
   void Run() override {
-    // application main loop
+    // application mainloop
   }
 };
+
 ```
 
 And then we should implement CreateEntry function
