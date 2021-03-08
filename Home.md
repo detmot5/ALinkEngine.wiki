@@ -1,7 +1,7 @@
 ### Welcome to the ALinkEngine wiki!
 #### AlinkEngine is project to maybe popularize Low-Code tools by solving all their problems and limitations.
 
-ALinkEngine is platfrom for creating Low Code tools developed inspired by game engines - using low level graphics API's (now OpenGL later maybe Vulkan) to get highest possible performance so that basic operations are not a bottleneck for large applications built with it. 
+ALinkEngine is platfrom for creating Low Code tools developed inspired by game engines - using low level graphics API's (now OpenGL later maybe Vulkan) to get highest possible performance so that basic operations are not a bottleneck for large applications built on it. 
 
 
 #### The tool will include 

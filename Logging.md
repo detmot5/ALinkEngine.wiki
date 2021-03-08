@@ -1,20 +1,38 @@
 ### Logging
 
-ALink uses loguru for logging, but there are some macros which abstracts it.
+
+ALink uses spdlog for logging, but there are some macros which abstracts it.
+It's of course based on Hazel :) 
+
+
+
 
 ``` C++
-#define ALINK_LOG_INFO(...)  LOG_F(INFO, __VA_ARGS__)
-#define ALINK_LOG_WARN(...)  LOG_F(WARNING, __VA_ARGS__)
-#define ALINK_LOG_ERROR(...) LOG_F(ERROR, __VA_ARGS__)
+// Core log macros
+#define ALINK_ENGINE_LOG_TRACE(...)    ::ALinkEngine::Logger::GetEngineLogger()->trace(__VA_ARGS__)
+#define ALINK_ENGINE_LOG_INFO(...)     ::ALinkEngine::Logger::GetEngineLogger()->info(__VA_ARGS__)
+#define ALINK_ENGINE_LOG_WARN(...)     ::ALinkEngine::Logger::GetEngineLogger()->warn(__VA_ARGS__)
+#define ALINK_ENGINE_LOG_ERROR(...)    ::ALinkEngine::Logger::GetEngineLogger()->error(__VA_ARGS__)
+#define ALINK_ENGINE_LOG_CRITICAL(...) ::ALinkEngine::Logger::GetEngineLogger()->critical(__VA_ARGS__)
+
+// Client log macros
+#define ALINK_LOG_TRACE(...)           ::ALinkEngine::Logger::GetAppLogger()->trace(__VA_ARGS__)
+#define ALINK_LOG_INFO(...)            ::ALinkEngine::Logger::GetAppLogger()->info(__VA_ARGS__)
+#define ALINK_LOG_WARN(...)            ::ALinkEngine::Logger::GetAppLogger()->warn(__VA_ARGS__)
+#define ALINK_LOG_ERROR(...)           ::ALinkEngine::Logger::GetAppLogger()->error(__VA_ARGS__)
+#define ALINK_LOG_CRITICAL(...)        ::ALinkEngine::Logger::GetAppLogger()->critical(__VA_ARGS__)
 ```
 
-It uses printf syntax for formatting
+The spdlog pattern: 
+``` C++
+spdlog::set_pattern("%^[%n - %l] [Thread - %t] - %v%$");
+```
+
+It uses similar to C# syntax for formatting
 
 ``` C++
-ALINK_LOG_WARN("tessst %d", 20);
-ALINK_LOG_ERROR("Testtt %d", 50);
-ALINK_LOG_WARN("iiiiiiiiiiiiii %d", 20);
-ALINK_LOG_INFO("iiiiiiiiiiiiii %d", 400);
+ALINK_LOG_WARN("tessst {0}", 20);
+ALINK_LOG_ERROR("Testtt {0}", std::string("something"));
 ```
 
 
